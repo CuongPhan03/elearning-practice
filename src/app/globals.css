@@ -1,9 +1,12 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --tinymce-primary: #319753;
+  --tinymce-primary-active: #31975388;
+  --tinymce-border: #eee;
 }
 
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: light) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
@@ -35,8 +38,48 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: light) {
   html {
-    color-scheme: dark;
+    color-scheme: light;
   }
+}
+
+.infinite-scroll-component__outerdiv {
+  width: 100%;
+}
+
+.tox-tinymce {
+  border-color: var(--tinymce-border) !important;
+}
+
+.tox .tox-edit-area::before {
+  border-color: var(--tinymce-primary) !important;
+}
+
+.tox *::after,
+.tox *::before {
+  box-shadow: none !important;
+}
+
+.tox .tox-textfield:focus,
+.tox .tox-listbox--select:focus {
+  border-color: var(--tinymce-primary) !important;
+  box-shadow: 0 0 0 1px var(--tinymce-primary) !important;
+}
+
+.tox .tox-button {
+  border-color: transparent !important;
+}
+.tox .tox-tbtn:active,
+.tox .tox-tbtn--enabled {
+  background-color: var(--tinymce-primary-active) !important;
+  border-color: transparent !important;
+}
+.tox .tox-dialog__footer .tox-button:not(.tox-button--secondary) {
+  background-color: var(--tinymce-primary) !important;
+}
+
+.tox .tox-collection__item--active {
+  background-color: var(--tinymce-primary) !important;
+  border-color: transparent !important;
 }

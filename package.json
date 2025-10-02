@@ -1,21 +1,43 @@
 {
-  "name": "e-learning",
+  "name": "course-management",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
-    "start": "next start"
+    "start": "next start",
+    "postinstall": "node postinstall"
   },
   "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@hookform/resolvers": "^5.2.2",
+    "@mui/material": "^7.3.2",
+    "@mui/styled-engine-sc": "^7.3.2",
+    "@tabler/icons-react": "^3.35.0",
+    "@tinymce/tinymce-react": "^6.3.0",
+    "dayjs": "^1.11.18",
+    "fs-extra": "^11.3.2",
+    "html-react-parser": "^5.2.6",
+    "install": "^0.13.0",
+    "lodash": "^4.17.21",
+    "lodash.debounce": "^4.0.8",
+    "next": "15.5.4",
+    "npm": "^11.6.1",
     "react": "19.1.0",
     "react-dom": "19.1.0",
-    "next": "15.5.4"
+    "react-hook-form": "^7.63.0",
+    "react-infinite-scroll-component": "^6.1.0",
+    "styled-components": "^6.1.19",
+    "tinymce": "^8.1.2",
+    "zod": "^4.1.11",
+    "zustand": "^5.0.8"
   },
   "devDependencies": {
-    "typescript": "^5",
+    "@types/lodash": "^4.17.20",
     "@types/node": "^20",
     "@types/react": "^19",
-    "@types/react-dom": "^19"
+    "@types/react-dom": "^19",
+    "typescript": "^5"
   }
 }
