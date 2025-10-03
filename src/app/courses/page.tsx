@@ -18,7 +18,7 @@ import { IconPlus } from "@tabler/icons-react";
 import type { PaginationType, SortType, ViewType } from "@/types/common";
 import type { Course } from "./_types/ui";
 import { useCourseStore } from "@/store";
-import { PAGE_LIMIT, PATH, VIEW_TYPE } from "@/constants";
+import { PAGE_LIMIT, PATH, SORT_TYPE, VIEW_TYPE } from "@/constants";
 import { t } from "@/utils/i18n";
 
 import { PageContainer } from "@/components/layouts/main-layout";
@@ -33,9 +33,10 @@ import _ from "lodash";
 
 export default function CoursesPage() {
   const [searchText, setSearchText] = useState<string>();
-  const [sort, setSort] = useState<{ title?: SortType; createdAt?: SortType }>(
-    {}
-  );
+  const [sort, setSort] = useState<{ title: SortType; createdAt: SortType }>({
+    title: SORT_TYPE.NONE,
+    createdAt: SORT_TYPE.NONE,
+  });
   const [pagination, setPagination] = useState<PaginationType>({
     page: 1,
     limit: PAGE_LIMIT,

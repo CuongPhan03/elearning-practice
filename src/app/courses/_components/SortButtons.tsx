@@ -16,13 +16,18 @@ type PropsType = {
   onChange?: (value: CourseSortType) => void;
 };
 
-export default function SortButtons({ value = {}, onChange }: PropsType) {
+export default function SortButtons(props: PropsType) {
+  const {
+    value = { title: SORT_TYPE.NONE, createdAt: SORT_TYPE.NONE },
+    onChange,
+  } = props;
+
   const [activeFields, setActiveFields] = useState<string[]>([]);
 
   const handleClick = (field: "title" | "createdAt") => {
     if (value[field] === SORT_TYPE.DESC)
       setActiveFields((prev) => prev.filter((f) => f !== field));
-    else if (value[field] === undefined)
+    else if (value[field] === SORT_TYPE.NONE)
       setActiveFields((prev) => [...prev, field]);
     onChange?.({ ...value, [field]: getNextSort(value[field]) });
   };
@@ -56,14 +61,14 @@ export default function SortButtons({ value = {}, onChange }: PropsType) {
 
 const getIcon = (sortType?: SortType) =>
   sortType === SORT_TYPE.ASC
-    ? IconArrowNarrowDown
-    : sortType === SORT_TYPE.DESC
     ? IconArrowNarrowUp
+    : sortType === SORT_TYPE.DESC
+    ? IconArrowNarrowDown
     : IconArrowsSort;
 
 const getNextSort = (sortType?: SortType): SortType | undefined =>
   sortType === SORT_TYPE.ASC
     ? SORT_TYPE.DESC
     : sortType === SORT_TYPE.DESC
-    ? undefined
+    ? SORT_TYPE.NONE
     : SORT_TYPE.ASC;

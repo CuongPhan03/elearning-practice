@@ -22,5 +22,7 @@ export const useNotificationStore = create<CourseState>()((set) => ({
     set({ snackbarData: { open: true, message, severity } }),
 
   hide: () =>
-    set((state) => ({ snackbarData: { ...state.snackbarData, open: false } })),
+    set(({ snackbarData }) => ({
+      snackbarData: { ...snackbarData, open: false },
+    })),
 }));

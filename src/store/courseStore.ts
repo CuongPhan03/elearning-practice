@@ -146,7 +146,7 @@ interface CourseState {
 
   getCourses: (
     search?: string,
-    sort?: { title?: SortType; createdAt?: SortType },
+    sort?: { title: SortType; createdAt: SortType },
     pagination?: PaginationType
   ) => PaginatedData<Course>;
   getCourseById: (courseId: number) => Course | undefined;
@@ -162,29 +162,33 @@ export const useCourseStore = create<CourseState>()(
       courses: COURSES,
       // courses: [],
 
-      getCourses: (search, sort = {}, pagination) => {
+      getCourses: (
+        search,
+        sort = { title: SORT_TYPE.NONE, createdAt: SORT_TYPE.NONE },
+        pagination = { page: 1, limit: PAGE_LIMIT }
+      ) => {
         let courses = [...get().courses];
         const count = courses.length;
         if (search)
           courses = courses.filter((course) =>
             course.title.toLowerCase().includes(search.toLowerCase())
           );
-        if (sort.title)
+        if (sort.title !== SORT_TYPE.NONE)
           courses = courses.sort((a, b) =>
             sort.title === SORT_TYPE.ASC
               ? a.title.localeCompare(b.title)
               : b.title.localeCompare(a.title)
           );
-        if (sort.createdAt)
+        if (sort.createdAt !== SORT_TYPE.NONE)
           courses = courses.sort((a, b) => {
             const diff =
               new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime();
             return sort.createdAt === SORT_TYPE.ASC ? diff : -diff;
           });
-        if (pagination) {
-          const offset = (pagination.page - 1) * pagination.limit;
-          courses = courses.slice(offset, offset + pagination.limit);
-        }
+
+        const offset = (pagination.page - 1) * pagination.limit;
+        courses = courses.slice(offset, offset + pagination.limit);
+
         return {
           count,
           numPages: Math.ceil(count / (pagination?.limit ?? PAGE_LIMIT)),
@@ -198,20 +202,20 @@ export const useCourseStore = create<CourseState>()(
       },
 
       createCourse: (courseData) =>
-        set((state) => ({
-          courses: [{ ...courseData, id: generateId() }, ...state.courses],
+        set(({ courses }) => ({
+          courses: [{ ...courseData, id: generateId() }, ...courses],
         })),
 
       updateCourse: (id, courseData) =>
-        set((state) => ({
-          courses: state.courses.map((course) =>
+        set(({ courses }) => ({
+          courses: courses.map((course) =>
             course.id === id ? { ...course, ...courseData } : course
           ),
         })),
 
       deleteCourse: (id) =>
-        set((state) => ({
-          courses: state.courses.filter((course) => course.id !== id),
+        set(({ courses }) => ({
+          courses: courses.filter((course) => course.id !== id),
         })),
     }),
     { name: "courses-storage" }

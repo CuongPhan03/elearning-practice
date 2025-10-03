@@ -5,6 +5,6 @@ export * from "./create-course";
 export * from "./update-course";
 
 export type CourseSortType = {
-  title?: SortType;
-  createdAt?: SortType;
+  title: SortType;
+  createdAt: SortType;
 };
